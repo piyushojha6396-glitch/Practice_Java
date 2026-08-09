@@ -1,0 +1,60 @@
+/*
+    public class ExceptionInDepth {
+        public static void main(String[] args) {
+            m1();
+            System.out.println("main started");
+
+        }
+
+        public static void m1(){
+            m2();
+            System.out.println("m1 started");
+
+        }
+        public static void m2(){
+            m3();
+            System.out.println("m2 started");
+        }
+        public static void m3(){
+            System.out.println(10/0);
+
+            System.out.println("m3 started");
+        }
+
+    }
+output:
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at ExceptionInDepth.m3(ExceptionInDepth.java:18)
+	at ExceptionInDepth.m2(ExceptionInDepth.java:14)
+	at ExceptionInDepth.m1(ExceptionInDepth.java:9)
+	at ExceptionInDepth.main(ExceptionInDepth.java:3)
+*/
+
+jvm exception ka object bnata h phir usse check krta h ki kya method me kahi handling logic likha h
+agr nahi likha h to exception object ko caller method me pass krta h
+agr caller method me bhi handling logic nahi likha h to exception object ko uske caller method me pass krta h
+just like recursion or age kahi v handling logic nahi likha h to usse jvm ke pass deta h or vhi output me aay jata h.
+
+ ----------- How to handle exception in depth -----------
+ 1. try catch finally
+   try: risky code will be placed in try block
+   catch: exception handling code will be placed in catch block
+   finally: code which is always executed whether exception occurs or not will be placed in finally block (clean code)
+
+   syntax:
+    try{
+        //risky code
+    }
+    catch(ExceptionType e){
+        //exception handling code
+    }
+    finally{
+        //clean code
+    }
+
+
+    Note: always child will be written before parent in catch block
+
+Throws
+ In java will use with method signature , when a method
+

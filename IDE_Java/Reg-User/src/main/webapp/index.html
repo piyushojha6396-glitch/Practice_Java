@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+</head>
+<body>
+<h2>User Registration Form (GenericServlet)</h2>
+
+<!-- Form will send data to GenericServlet -->
+<form action="register">
+
+    <!-- Username -->
+    <label for="username">Username:</label>
+    <input type="text" name="username" required id="username" />
+    <br /><br />
+
+    <!-- Roll Number -->
+    <label for="rollno">Roll No:</label>
+    <input type="text" id="rollno" name="rollno" required />
+    <br/><br/>
+
+    <!-- Courses -->
+    <label for="course">Courses:</label>
+    <select id="course" name="course" required>
+        <option value="">--Select Course--</option>
+        <option value="java">Java</option>
+        <option value="python">Python</option>
+        <option value="cpp">C++</option>
+        <option value="WebDev">Web Development</option>
+    </select>
+    <br/><br/>
+
+    <!-- Marks -->
+    <label for="marks">Marks:</label>
+    <input type="number" id="marks" name="marks" required min="0" max="100" />
+    <br/><br/>
+
+    <!-- Submit -->
+    <input type="submit" value="Register">
+</form>
+</body>
+</html>

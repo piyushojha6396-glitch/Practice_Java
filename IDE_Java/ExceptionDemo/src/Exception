@@ -1,0 +1,59 @@
+Definition : An exception is runtime object representing a problem that
+interrupt the flow of your program.
+
+An unwanted event that interrupt the flow of your program is called an exception.
+When an exception occurs, the normal flow of the program is disrupted and the program terminates abnormally.
+
+Example:
+ ATM cash ----> insufficient balance ---> Crash
+ Fuel low ----> Car stops ---> Crash (/\)
+
+In java, such situations are *object* . And every exception is an object.
+                                Object
+                                   |
+                                Throwable
+                                /     \
+                            Error     Exception
+                                      /      \
+                                   Checked   Unchecked
+
+
+Types of Exception:
+    1. Checked Exception: This exception force compiler to handle explicitly.
+        These exception must be handle in try - catch or throws
+    2. Unchecked Exception: There are the exception which not checked at compile time
+        these exception will occurs during execution.
+
+Note: Whether an exception is checked or unchecked compulsory it should occurs at runtime only and there is no chance of occurring any exception the compile time.
+
+Full checked Vs Partial checked:
+    A checked exception is said to be fully checked if the compiler checks for the exception at compile time and forces the programmer to handle it explicitly.
+    On the other hand, a partially checked exception is one that is not checked at compile time, but may still occur at runtime. In this case, the programmer is not required to handle the exception explicitly, but it is still possible for it to occur during execution.
+
+/* public class TestException {
+       public static void main(String[] args) {
+           System.out.println("Hello Arjun!");
+           System.out.println("How are you?");
+           System.out.println(10/0);  // risky code...
+           System.out.println("Arjun: I am good");
+
+       }
+       // runtime exception
+   }
+ */
+
+    1. Compiled Successfully
+    2. Crashed at runtime with ArithmeticException
+
+
+/*
+import java.io.FileNotFoundException;
+  import java.io.FileReader;
+
+  public class CheckedDemo {
+      public static void main(String[] args) throws FileNotFoundException {
+          FileReader file= new FileReader("genie.txt");
+      }
+  }
+
+ */
