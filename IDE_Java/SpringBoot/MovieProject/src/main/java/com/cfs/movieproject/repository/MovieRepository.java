@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 @Repository
 public class MovieRepository {
 
-    private final Map<Long, Movie> movieDb=new HashMap<>();
+    private final Map<Long, Movie> movieDb = new HashMap<>();
 
     public MovieRepository() {
         System.out.println("default MovieRepository");
@@ -54,6 +54,27 @@ public class MovieRepository {
         for(Movie collection:movieDb.values())
         {
             if(collection.getName().equals(name))
+            {
+                movieList.add(collection) ;
+            }
+        }
+        return movieList;
+    }
+    public List<Movie> searchMoviesByYear(Integer year)
+    {
+        List<Movie> movieList=new ArrayList<>();
+        for(Movie collection:movieDb.values()){
+            if(collection.getYear().equals(year))
+            {
+                movieList.add(collection) ;
+            }
+        }
+        return movieList;
+    }
+    public List<Movie> searchByRating(Double rating){
+        List<Movie> movieList=new ArrayList<>();
+        for(Movie collection:movieDb.values()){
+            if(collection.getRating().equals(rating))
             {
                 movieList.add(collection) ;
             }

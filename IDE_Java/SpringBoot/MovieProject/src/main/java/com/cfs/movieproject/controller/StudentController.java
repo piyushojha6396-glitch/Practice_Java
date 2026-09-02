@@ -34,7 +34,15 @@ public class StudentController {
         System.out.println("/search");
         return movieService.searchByName(name);
     }
-
+    @GetMapping("/search/year")
+    public List<Movie> searchByYear(@RequestParam Integer year)
+    {
+        return movieService.searchByYear(year);
+    }
+    @GetMapping("/search/rating")
+    public List<Movie> searchByRating(@RequestParam Double rating){
+        return movieService.searchByRating(rating);
+    }
     @PostMapping
     public Movie addMovie(@RequestBody Movie movie)
     {
@@ -42,5 +50,7 @@ public class StudentController {
 
         return movieService.addMovie(movie);
     }
+
+
 
 }

@@ -34,6 +34,13 @@ public class MovieService {
     {
         return movieRepository.searchByName(name);
     }
+    public List<Movie> searchByYear(Integer year)
+    {
+        return movieRepository.searchMoviesByYear(year);
+    }
+    public List<Movie> searchByRating(Double rating){
+        return movieRepository.searchByRating(rating);
+    }
 
 
 }
